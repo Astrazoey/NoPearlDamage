@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "nopearldamage",
+  "version": "${version}",
+
+  "name": "No Pearl Damage!",
+  "description": "Removes damage from using enderpearls.",
+  "authors": [
+    "Astrazoey"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+
+  "license": "MIT",
+  "icon": "assets/nopearldamage/icon.png",
+
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.astrazoey.nopearldamage.NoPearlDamage"
+    ]
+  },
+  "mixins": [
+    "nopearldamage.mixins.json"
+  ],
+
+  "depends": {
+    "fabricloader": ">=0.17.3",
+    "fabric": "*",
+    "minecraft": "1.21.10",
+    "java": ">=21"
+  },
+  "suggests": {
+    "another-mod": "*"
+  }
+}

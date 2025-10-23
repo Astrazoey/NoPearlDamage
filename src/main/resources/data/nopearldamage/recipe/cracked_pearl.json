@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    [
+      "minecraft:ender_pearl"
+    ]
+  ],
+  "result": {
+    "id": "nopearldamage:cracked_pearl",
+    "count": 1
+  }
+}
