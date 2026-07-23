@@ -3,14 +3,13 @@ package com.astrazoey.nopearldamage;
 import com.astrazoey.nopearldamage.registry.NoPearlDamageItems;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
-import net.minecraft.loot.LootPool;
-import net.minecraft.loot.LootTable;
-import net.minecraft.loot.entry.LootTableEntry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import net.minecraft.util.Identifier;
 
 public class NoPearlDamage implements ModInitializer {
 
@@ -18,8 +17,8 @@ public class NoPearlDamage implements ModInitializer {
 	public static final String MOD_ID = "nopearldamage";
 
 	//Loot Tables
-	public static Identifier ENDERMAN_LOOT = Identifier.of(MOD_ID, "cracked_pearls");
-	private static final Identifier ENDERMAN_LOOT_ID = Identifier.of("minecraft", "entities/enderman");
+	public static Identifier ENDERMAN_LOOT = Identifier.fromNamespaceAndPath(MOD_ID, "cracked_pearls");
+	private static final Identifier ENDERMAN_LOOT_ID = Identifier.fromNamespaceAndPath("minecraft", "entities/enderman");
 
 	@Override
 	public void onInitialize() {
@@ -28,10 +27,10 @@ public class NoPearlDamage implements ModInitializer {
 
 		//Add Cracked pearls to endermen
 		LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
-			if (ENDERMAN_LOOT_ID.equals(key.getValue())) {
-				LootPool.Builder poolBuilder = LootPool.builder()
-						.with(LootTableEntry.builder(RegistryKey.of(RegistryKeys.LOOT_TABLE, ENDERMAN_LOOT)));
-				tableBuilder.pool(poolBuilder);
+			if (ENDERMAN_LOOT_ID.equals(key.identifier())) {
+				LootPool.Builder poolBuilder = LootPool.lootPool()
+						.add(NestedLootTable.lootTableReference(ResourceKey.create(Registries.LOOT_TABLE, ENDERMAN_LOOT)));
+				tableBuilder.withPool(poolBuilder);
 			}
 		});
 

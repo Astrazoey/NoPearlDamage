@@ -3,39 +3,32 @@ package com.astrazoey.nopearldamage.registry;
 import com.astrazoey.nopearldamage.Config;
 import com.astrazoey.nopearldamage.CrackedEnderPearlItem;
 import com.astrazoey.nopearldamage.NoPearlDamage;
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.util.Identifier;
-import net.minecraft.registry.Registry;
-
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.CreativeModeTabs;
 import java.util.function.Function;
 
-public class NoPearlDamageItems implements ModInitializer {
+public class NoPearlDamageItems {
 
-    public static final CrackedEnderPearlItem CRACKED_PEARL = register("cracked_pearl", CrackedEnderPearlItem::new, new Item.Settings());
+    public static final CrackedEnderPearlItem CRACKED_PEARL = register("cracked_pearl", CrackedEnderPearlItem::new, new Item.Properties());
 
-    public static CrackedEnderPearlItem register(String name, Function<CrackedEnderPearlItem.Settings, CrackedEnderPearlItem> itemFactory, Item.Settings settings) {
+    public static CrackedEnderPearlItem register(String name, Function<Item.Properties, CrackedEnderPearlItem> itemFactory, Item.Properties settings) {
         // Create the item key.
-        RegistryKey<Item> itemKey = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(NoPearlDamage.MOD_ID, name));
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(NoPearlDamage.MOD_ID, name));
 
         // Create the item instance.
-        CrackedEnderPearlItem item = itemFactory.apply(settings.registryKey(itemKey));
+        CrackedEnderPearlItem item = itemFactory.apply(settings.setId(itemKey));
 
         // Register the item.
-        Registry.register(Registries.ITEM, itemKey, item);
+        Registry.register(BuiltInRegistries.ITEM, itemKey, item);
 
         return item;
-    }
-
-    // public static final CrackedEnderPearlItem CRACKED_PEARL = new CrackedEnderPearlItem(new Item.Settings().maxCount(Config.crackedPearlStackSize));
-    private static void addItemsToMiscTabItemGroup(FabricItemGroupEntries entries) {
-        entries.add(CRACKED_PEARL);
     }
 
     public static void registerItems() {
@@ -44,12 +37,8 @@ public class NoPearlDamageItems implements ModInitializer {
     }
 
     public static void initialize() {
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(NoPearlDamageItems::addItemsToMiscTabItemGroup);
-    }
-
-    @Override
-    public void onInitialize() {
-        NoPearlDamageItems.initialize();
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries ->
+                entries.insertAfter(Items.ENDER_PEARL, CRACKED_PEARL));
     }
 
 }

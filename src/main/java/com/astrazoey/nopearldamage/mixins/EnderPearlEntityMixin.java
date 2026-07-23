@@ -2,36 +2,35 @@ package com.astrazoey.nopearldamage.mixins;
 
 import com.astrazoey.nopearldamage.Config;
 import com.astrazoey.nopearldamage.registry.NoPearlDamageItems;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
-import net.minecraft.entity.projectile.thrown.ThrownItemEntity;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.world.World;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-@Mixin(EnderPearlEntity.class)
-public class EnderPearlEntityMixin extends ThrownItemEntity {
+@Mixin(ThrownEnderpearl.class)
+public class EnderPearlEntityMixin extends ThrowableItemProjectile {
 
-	public EnderPearlEntityMixin(EntityType<? extends ThrownItemEntity> entityType, World world) {
+	public EnderPearlEntityMixin(EntityType<? extends ThrowableItemProjectile> entityType, Level world) {
 		super(entityType, world);
 	}
 
-	@Redirect(method = "onCollision", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerPlayerEntity;damage(Lnet/minecraft/server/world/ServerWorld;Lnet/minecraft/entity/damage/DamageSource;F)Z"))
-	private boolean removePearlDamage(ServerPlayerEntity instance, ServerWorld world, DamageSource source, float amount) {
-		if(this instanceof ThrownItemEntity) {
-			ItemStack pearltype = this.getStack();
+	@Redirect(method = "onHit", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
+	private boolean removePearlDamage(ServerPlayer instance, ServerLevel world, DamageSource source, float amount) {
+		if(this instanceof ThrowableItemProjectile) {
+			ItemStack pearltype = this.getItem();
 			if(pearltype.getItem() == NoPearlDamageItems.CRACKED_PEARL) {
-                instance.damage((ServerWorld) instance.getEntityWorld(), this.getDamageSources().fall(), Config.crackedPearlDamage);
+                instance.hurtServer((ServerLevel) instance.level(), this.damageSources().fall(), Config.crackedPearlDamage);
 				return true;
 			} else {
 				return true;
@@ -42,10 +41,10 @@ public class EnderPearlEntityMixin extends ThrownItemEntity {
 		return true;
 	}
 
-	@ModifyConstant(method = "onCollision", constant = @Constant(floatValue = 0.05F, ordinal = 0))
+	@ModifyConstant(method = "onHit", constant = @Constant(floatValue = 0.05F, ordinal = 0))
 	private float modifyEndermiteChance(float endermiteChance) {
-		if (this instanceof ThrownItemEntity) {
-			ItemStack pearltype = this.getStack();
+		if (this instanceof ThrowableItemProjectile) {
+			ItemStack pearltype = this.getItem();
 			if (pearltype.getItem() == NoPearlDamageItems.CRACKED_PEARL) {
 				return Config.crackedPearlEndermiteChance;
 			} else {
