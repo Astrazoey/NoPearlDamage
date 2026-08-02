@@ -1,0 +1,31 @@
+{
+  "stats": {
+    "minecraft:crafted": {
+      "nopearldamage:cracked_pearl": 1
+    },
+    "minecraft:used": {
+      "minecraft:ender_pearl": 14,
+      "nopearldamage:cracked_pearl": 3
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 942,
+      "minecraft:walk_one_cm": 1137,
+      "minecraft:leave_game": 1,
+      "minecraft:walk_under_water_one_cm": 51,
+      "minecraft:damage_taken": 100,
+      "minecraft:play_time": 942,
+      "minecraft:jump": 38,
+      "minecraft:time_since_death": 942,
+      "minecraft:sprint_one_cm": 3811,
+      "minecraft:fall_one_cm": 821,
+      "minecraft:swim_one_cm": 573,
+      "minecraft:total_world_time": 1041,
+      "minecraft:fly_one_cm": 8601,
+      "minecraft:walk_on_water_one_cm": 26
+    },
+    "minecraft:mined": {
+      "minecraft:tall_grass": 3
+    }
+  },
+  "DataVersion": 4903
+}

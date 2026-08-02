@@ -1,0 +1,5 @@
+/kill @e[type=endermite]
+/effect give @p minecraft:strength infinite 100 true
+/give @p minecraft:ender_pearl 64
+/effect give @s minecraft:saturation infinite 1 true
+/effect give @p minecraft:strength infinite 100 true

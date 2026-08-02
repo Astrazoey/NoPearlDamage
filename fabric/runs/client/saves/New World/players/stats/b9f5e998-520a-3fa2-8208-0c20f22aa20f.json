@@ -1,0 +1,46 @@
+{
+  "stats": {
+    "minecraft:mined": {
+      "minecraft:short_grass": 1
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 3654,
+      "minecraft:walk_one_cm": 12917,
+      "minecraft:leave_game": 1,
+      "minecraft:mob_kills": 32,
+      "minecraft:walk_under_water_one_cm": 343,
+      "minecraft:damage_taken": 450,
+      "minecraft:damage_dealt": 12800,
+      "minecraft:play_time": 6382,
+      "minecraft:jump": 210,
+      "minecraft:time_since_death": 3632,
+      "minecraft:drop": 1,
+      "minecraft:sprint_one_cm": 27308,
+      "minecraft:fall_one_cm": 4900,
+      "minecraft:total_world_time": 6600,
+      "minecraft:fly_one_cm": 54366,
+      "minecraft:walk_on_water_one_cm": 525,
+      "minecraft:deaths": 1
+    },
+    "minecraft:used": {
+      "minecraft:ender_pearl": 29,
+      "minecraft:enderman_spawn_egg": 32,
+      "nopearldamage:cracked_pearl": 60
+    },
+    "minecraft:crafted": {
+      "nopearldamage:cracked_pearl": 39
+    },
+    "minecraft:dropped": {
+      "nopearldamage:cracked_pearl": 1
+    },
+    "minecraft:picked_up": {
+      "minecraft:ender_pearl": 17,
+      "minecraft:enderman_spawn_egg": 1,
+      "nopearldamage:cracked_pearl": 2
+    },
+    "minecraft:killed": {
+      "minecraft:enderman": 32
+    }
+  },
+  "DataVersion": 4903
+}
