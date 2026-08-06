@@ -1,8 +1,0 @@
-{
-  "config_version": 1,
-  "cracked_pearl_cooldown": 1,
-  "cracked_pearl_damage": 5.0,
-  "cracked_pearl_stack_size": 64,
-  "cracked_pearl_endermite_chance": 0.2,
-  "ender_pearl_endermite_chance": 0.02
-}
